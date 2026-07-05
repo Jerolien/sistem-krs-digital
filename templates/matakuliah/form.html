@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Form Matakuliah{% endblock %}
+{% block header %}{{ 'Edit' if mode == 'edit' else 'Tambah' }} Matakuliah{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label>Kode MK</label>
+                <input type="text" name="kodemk" class="form-control"
+                       value="{{ data.kodemk if data else '' }}"
+                       {% if mode == 'edit' %}readonly{% endif %} required>
+            </div>
+            <div class="mb-3">
+                <label>Nama Matakuliah</label>
+                <input type="text" name="namamk" class="form-control" value="{{ data.namamk if data else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>SKS</label>
+                <input type="number" name="sks" class="form-control" value="{{ data.sks if data else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Biaya</label>
+                <input type="number" step="0.01" name="biaya" class="form-control" value="{{ data.biaya if data else 0 }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{{ url_for('matakuliah_list') }}" class="btn btn-secondary">Kembali</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

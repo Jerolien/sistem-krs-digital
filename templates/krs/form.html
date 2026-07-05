@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Form KRS{% endblock %}
+{% block header %}{{ 'Edit' if mode == 'edit' else 'Tambah' }} KRS{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label>Tahun Ajar</label>
+                    <input type="number" name="thn_ajar" class="form-control"
+                           value="{{ data.thn_ajar if data else '' }}" placeholder="2025" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label>Semester</label>
+                    <select name="semester" class="form-select" required>
+                        <option value="">-- Pilih Semester --</option>
+                        <option value="1" {% if data and data.semester == '1' %}selected{% endif %}>1 - Ganjil</option>
+                        <option value="2" {% if data and data.semester == '2' %}selected{% endif %}>2 - Genap</option>
+                        <option value="3" {% if data and data.semester == '3' %}selected{% endif %}>3 - Pendek</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Mahasiswa</label>
+                    <select name="nim" class="form-select" required>
+                        <option value="">-- Pilih Mahasiswa --</option>
+                        {% for m in mahasiswa %}
+                        <option value="{{ m.nim }}" {% if data and data.nim == m.nim %}selected{% endif %}>
+                            {{ m.nim }} - {{ m.nama }} - {{ m.jurusan }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Matakuliah</label>
+                <select name="kodemk" class="form-select" required>
+                    <option value="">-- Pilih Matakuliah --</option>
+                    {% for mk in matakuliah %}
+                    <option value="{{ mk.kodemk }}" {% if data and data.kodemk == mk.kodemk %}selected{% endif %}>
+                        {{ mk.kodemk }} - {{ mk.namamk }} - {{ mk.sks }} SKS - Rp {{ "{:,.0f}".format(mk.biaya or 0) }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{{ url_for('krs_list') }}" class="btn btn-secondary">Kembali</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

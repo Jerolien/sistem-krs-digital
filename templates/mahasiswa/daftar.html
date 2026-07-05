@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Data Mahasiswa{% endblock %}
+{% block header %}Data Mahasiswa{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('mahasiswa_tambah') }}" class="btn btn-primary btn-sm mb-3">+ Tambah Mahasiswa</a>
+
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Jurusan</th>
+                    <th>Fakultas</th>
+                    <th width="160">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in data %}
+                <tr>
+                    <td>{{ m.nim }}</td>
+                    <td>{{ m.nama }}</td>
+                    <td>{{ m.jurusan }}</td>
+                    <td>{{ m.fakultas }}</td>
+                    <td>
+                        <a href="{{ url_for('mahasiswa_edit', nim=m.nim) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ url_for('mahasiswa_hapus', nim=m.nim) }}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center">Belum ada data mahasiswa</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

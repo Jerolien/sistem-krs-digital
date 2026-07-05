@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Form Mahasiswa{% endblock %}
+{% block header %}{{ 'Edit' if mode == 'edit' else 'Tambah' }} Mahasiswa{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label>NIM</label>
+                <input type="number" name="nim" class="form-control"
+                       value="{{ data.nim if data else '' }}"
+                       {% if mode == 'edit' %}readonly{% endif %} required>
+            </div>
+            <div class="mb-3">
+                <label>Nama</label>
+                <input type="text" name="nama" class="form-control" value="{{ data.nama if data else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Jurusan</label>
+                <input type="text" name="jurusan" class="form-control" value="{{ data.jurusan if data else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label>Fakultas</label>
+                <input type="text" name="fakultas" class="form-control" value="{{ data.fakultas if data else '' }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+            <a href="{{ url_for('mahasiswa_list') }}" class="btn btn-secondary">Kembali</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Data KRS{% endblock %}
+{% block header %}Data KRS{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('krs_tambah') }}" class="btn btn-primary btn-sm mb-3">+ Tambah KRS</a>
+
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Tahun Ajar</th>
+                    <th>Semester</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Kode MK</th>
+                    <th>Nama MK</th>
+                    <th>SKS</th>
+                    <th>Biaya</th>
+                    <th width="160">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for k in data %}
+                <tr>
+                    <td>{{ k.thn_ajar }}</td>
+                    <td>{{ label_semester(k.semester) }}</td>
+                    <td>{{ k.nim }}</td>
+                    <td>{{ k.mahasiswa.nama }}</td>
+                    <td>{{ k.kodemk }}</td>
+                    <td>{{ k.matakuliah.namamk }}</td>
+                    <td>{{ k.matakuliah.sks }}</td>
+                    <td>Rp {{ "{:,.0f}".format(k.matakuliah.biaya or 0) }}</td>
+                    <td>
+                        <a href="{{ url_for('krs_edit', thn_ajar=k.thn_ajar, semester=k.semester, nim=k.nim, kodemk=k.kodemk) }}"
+                           class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ url_for('krs_hapus', thn_ajar=k.thn_ajar, semester=k.semester, nim=k.nim, kodemk=k.kodemk) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="9" class="text-center">Belum ada data KRS</td></tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="table-secondary">
+                    <th colspan="6" class="text-end">Total</th>
+                    <th>{{ total_sks }}</th>
+                    <th>Rp {{ "{:,.0f}".format(total_biaya) }}</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}

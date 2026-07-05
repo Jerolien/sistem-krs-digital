@@ -1,0 +1,13 @@
+# Virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Database dump (opsional, kalau mau exclude)
+# *.sql
